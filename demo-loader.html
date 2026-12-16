@@ -4,23 +4,17 @@
     background:rgba(8,10,20,.94);color:#cfd6f0;font:600 13px/1 system-ui,sans-serif;padding:6px;border-radius:12px;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 30px rgba(0,0,0,.5)}
   #demo-bar button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px}
   #demo-bar button[aria-pressed="true"]{background:#fff;color:#0b1020}
-  #demo-bar .info{padding:0 10px;opacity:.75;font-weight:500;white-space:nowrap}
-  #demo-bar .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
+  #demo-bar .lbl{padding:0 8px 0 10px;opacity:.7;font-weight:500}
   #demo-toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:99999;background:#111;color:#fff;font:600 14px system-ui;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
-  html.demo-hits [data-sk-hit]{outline:3px dashed #00ffa3 !important;outline-offset:-3px}
-  @media (max-width:1279.98px){ #demo-bar::after{content:"Окно уже 1280px — скин на сайте не показывается";padding:0 10px;color:#ffb4b4} }
+  @media (max-width:767.98px){ #demo-bar::after{content:"Reklāma redzama, ja loga platums ir vismaz 768 px";padding:0 10px;color:#ffd24a;font-weight:500} }
 </style>
 <div id="demo-bar" role="toolbar">
-  <button data-skin="now">Сейчас</button>
-  <span class="sep"></span>
-  <button data-skin="c1">C1 · Tablo</button>
-  <button data-skin="c2">C2 · Kustība</button>
-  <button data-skin="c3">C3 · Laukums</button>
-  <span class="sep"></span>
-  <button id="demo-hits">Зоны клика</button>
-  <span class="info" id="demo-info"></span>
+  <span class="lbl">Variants:</span>
+  <button data-skin="c1">1 · Tablo</button>
+  <button data-skin="c2">2 · Kustība</button>
+  <button data-skin="c3">3 · Laukums</button>
 </div>
-<div id="demo-toast">Клик → переход на рекламодателя (в демо отключён)</div>
+<div id="demo-toast">Klikšķis atvērs reklāmdevēja lapu (demonstrācijā izslēgts)</div>
 <script>
 (function(){
   var holder = document.getElementById('page_top');
@@ -39,20 +33,13 @@
     });
   }
   document.querySelectorAll('#demo-bar [data-skin]').forEach(function(b){ b.onclick = function(){ load(b.dataset.skin); }; });
-  document.getElementById('demo-hits').onclick = function(e){
-    var on = document.documentElement.classList.toggle('demo-hits'); e.currentTarget.setAttribute('aria-pressed', on);
-  };
   // block real navigation from skin links in the demo
   document.addEventListener('click', function(e){
     var a = e.target.closest('#page_top a'); if(!a) return;
     e.preventDefault(); var t = document.getElementById('demo-toast'); t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.opacity = 0; }, 1400);
   }, true);
-  function info(){
-    var w = document.documentElement.clientWidth, side = Math.max(0, Math.floor((w - 1240) / 2));
-    document.getElementById('demo-info').textContent = 'Окно ' + w + 'px · бок ' + side + 'px';
-  }
-  addEventListener('resize', info); info();
-  var v = new URLSearchParams(location.search).get('v') || 'c1';
+  var v = new URLSearchParams(location.search).get('v');
+  if (!/^c[123]$/.test(v)) v = 'c1';
   load(v);
 })();
 </script>
