@@ -1,0 +1,134 @@
+<!-- C2 · KUSTĪBA — motion: moving stripes, flying ball, big CTA block; sides = vertical running banner -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap');
+@media (min-width:1280px){
+  html.has-wallpaper, html.has-wallpaper body{background-color:#0048CE}
+  html.has-wallpaper .site{margin-top:260px}
+}
+#sk-c2{--b:#0048CE;--bd:#002f8f;--red:#E8262D;--gold:#ffd24a;
+  position:absolute;left:50%;top:0;width:100vw;height:100vh;transform:translateX(-50%);overflow:clip;color:#fff;font-family:'Fredoka','Nunito Sans',Arial,sans-serif;line-height:1}
+#sk-c2 *{box-sizing:border-box}
+#sk-c2 h1,#sk-c2 h2,#sk-c2 h3,#sk-c2 p{font-family:inherit;letter-spacing:normal;text-transform:none}
+#sk-c2 .hit{position:absolute;inset:0;z-index:1;display:block;cursor:pointer}
+#sk-c2 .bg{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0a56e6 0,#0048CE 300px,#003db3 100%)}
+#sk-c2 .stripes{position:absolute;left:0;right:0;top:0;height:260px;pointer-events:none;
+  overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);mask:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000)}
+#sk-c2 .stripes i{position:absolute;top:0;bottom:0;left:-208px;right:0;background:repeating-linear-gradient(120deg, rgba(255,255,255,.07) 0 26px, transparent 26px 90px) 0 0/208px 100%;animation:c2move 6s linear infinite}
+@keyframes c2move{to{transform:translateX(208px)}}
+#sk-c2 .ui{position:relative;z-index:2;pointer-events:none}
+#sk-c2 a{pointer-events:auto}
+
+
+/* fixed Klondaika bar: stays on top while scrolling; transform-only animation */
+#skt-c2{position:fixed;top:0;left:0;right:0;height:44px;overflow:hidden;z-index:20;background:#EB1B1B;box-shadow:0 3px 12px rgba(0,0,0,.3);contain:strict}
+#skt-c2 a{display:block;height:100%}
+#skt-c2 i{position:absolute;top:0;bottom:0;left:0;width:calc(100% + 165px);background:url(assets/klondaika-tile.png) repeat-x 0 0/165px 44px;animation:skt-c2 4s linear infinite;will-change:transform}
+@keyframes skt-c2{to{transform:translateX(-165px)}}
+#sk-c2 .ui{padding-top:44px}
+@media (prefers-reduced-motion:reduce){#sk-c2 *,#skt-c2 *{animation:none !important}}
+#sk-c2 .top{position:relative;width:1240px;height:216px;margin:0 auto;display:flex;align-items:center;gap:28px}
+#sk-c2 .fly{position:relative;width:200px;height:200px;flex:none}
+#sk-c2 .fly svg{position:absolute;left:20px;top:20px;filter:drop-shadow(0 16px 20px rgba(0,20,80,.55));animation:c2in 1.4s cubic-bezier(.2,.8,.3,1) both, c2spin 8s linear 1.4s infinite}
+@keyframes c2in{0%{transform:translate(-420px,-160px) rotate(-200deg) scale(.6);opacity:0}60%{opacity:1}80%{transform:translate(0,8px) rotate(0) scale(1.04,.94)}100%{transform:none}}
+@keyframes c2spin{to{transform:rotate(360deg)}}
+#sk-c2 .fly .trail{position:absolute;left:-180px;top:70px;width:220px;height:60px;background:linear-gradient(90deg,transparent,rgba(255,210,74,.5));border-radius:60px;animation:c2trail 1.4s ease-out both}
+@keyframes c2trail{0%{opacity:0;transform:translateX(-200px)}50%{opacity:1}100%{opacity:0}}
+#sk-c2 .txt{flex:1}
+#sk-c2 .txt .l1{font-size:34px;font-weight:700}
+#sk-c2 .txt h2{margin:2px 0 6px;font-size:68px;font-weight:700;color:var(--gold);text-shadow:0 4px 0 var(--bd),0 12px 30px rgba(0,0,40,.4);white-space:nowrap}
+#sk-c2 .txt .l3{display:inline-block;font-size:20px;font-weight:700;background:rgba(0,30,110,.45);padding:7px 14px 4px;border-radius:8px}
+#sk-c2 .cta{position:relative;overflow:hidden;flex:none;display:flex;align-items:center;gap:16px;background:#fff;color:var(--b);text-decoration:none;border-radius:22px;padding:18px 18px 18px 26px;box-shadow:0 14px 34px rgba(0,20,80,.45);transition:transform .2s}
+#sk-c2 .cta::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);animation:c2shine 3s ease-in-out infinite}
+@keyframes c2shine{0%,55%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(480px) skewX(-20deg)}}
+#sk-c2 .cta b{display:block;font-size:26px;font-weight:700}
+#sk-c2 .cta small{display:block;font-size:14px;font-weight:700;color:#4a5a86;margin-top:2px}
+#sk-c2 .cta .arr{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;transition:transform .2s}
+#sk-c2:hover .cta{transform:scale(1.04)} #sk-c2:hover .cta .arr{transform:translateX(4px)}
+#sk-c2 .legal{position:absolute;right:0;bottom:8px;font:600 11px/1.2 'Nunito Sans',Arial,sans-serif;opacity:.75}
+
+/* sides */
+#sk-c2 .side{position:absolute;top:260px;bottom:0;width:calc((100% - 1240px) / 2);container-type:inline-size;z-index:2;pointer-events:none;overflow:clip}
+#sk-c2 .side.l{left:0} #sk-c2 .side.r{right:0}
+#sk-c2 .run{position:absolute;inset:0;display:flex;justify-content:center;opacity:.12;pointer-events:none}
+#sk-c2 .run-in{writing-mode:vertical-rl;font-weight:700;font-size:clamp(28px,48cqw,150px);white-space:nowrap;animation:c2up 30s linear infinite;line-height:.9}
+#sk-c2 .side.r .run-in{animation-direction:reverse}
+@keyframes c2up{to{transform:translateY(-50%)}}
+#sk-c2 .stick{position:sticky;top:64px;display:flex;justify-content:center;padding:10px}
+#sk-c2 .bub{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:#fff;text-align:center}
+#sk-c2 .bub .ballbox{position:relative;width:130px;height:170px}
+#sk-c2 .bub .ballbox svg{position:absolute;left:10px;top:0;animation:c2bounce 1.5s cubic-bezier(.5,0,.5,1) infinite;filter:drop-shadow(0 10px 12px rgba(0,20,80,.5))}
+#sk-c2 .bub .shadow{position:absolute;left:30px;bottom:0;width:70px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,10,50,.55),transparent);animation:c2sh 1.5s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes c2bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(54px) scale(1.06,.93)}}
+@keyframes c2sh{0%,100%{transform:scale(.55);opacity:.5}50%{transform:scale(1);opacity:1}}
+#sk-c2 .bub h3{margin:0;font-size:32px;font-weight:700;line-height:1.02}
+#sk-c2 .bub h3 em{font-style:normal;color:var(--gold)}
+#sk-c2 .bub .go{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--b);font-weight:700;font-size:18px;padding:8px 8px 8px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,20,80,.45)}
+#sk-c2 .bub .go i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+#sk-c2 .bub:hover .go{background:var(--gold)}
+#sk-c2 .bub .rg{font:600 10.5px/1.3 'Nunito Sans',Arial,sans-serif;opacity:.75;max-width:240px}
+@container (max-width:229px){
+  #sk-c2 .bub h3, #sk-c2 .bub .rg{display:none}
+  #sk-c2 .bub .ballbox{transform:scale(.6);margin:-34px 0}
+  #sk-c2 .bub .go{font-size:0;padding:6px;gap:0}
+}
+@container (max-width:99px){ #sk-c2 .bub .ballbox{display:none} }
+@container (max-width:54px){ #sk-c2 .bub{display:none} #sk-c2 .run{opacity:.08} }
+</style>
+
+<div id="skt-c2"><a href="#klik" target="_blank" aria-label="Klondaika"><i></i></a></div>
+<div id="sk-c2">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="c2g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".25" stop-color="#ffd84d"/><stop offset=".65" stop-color="#e3a10e"/><stop offset="1" stop-color="#8a5200"/></radialGradient>
+      <symbol id="c2ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#c2g)"/><g fill="none" stroke="#7a4a00" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M2 50h96M50 2v96M17 15c14 12 14 58 0 70M83 15c-14 12-14 58 0 70"/></g><ellipse cx="34" cy="26" rx="14" ry="7" fill="#fff" opacity=".35" transform="rotate(-30 34 26)"/></symbol>
+    </defs>
+  </svg>
+  <div class="bg"></div>
+  <div class="stripes"><i></i></div>
+  <a class="hit" data-sk-hit href="#klik" target="_blank" aria-label="Klondaika atbalsta Pazudušās pērles"></a>
+
+  <div class="ui">
+    <div class="top">
+      <div class="fly"><div class="trail"></div><svg width="170" height="170"><use href="#c2ball"/></svg></div>
+      <div class="txt">
+        <div class="l1">Klondaika atbalsta</div>
+        <h2>“Pazudušās pērles”</h2>
+        <span class="l3">LSBL-2 spēlēs · 2027. gada janvārī</span>
+      </div>
+      <a class="cta" href="#klik" target="_blank"><span><b>Uzzināt vairāk</b><small>Spēļu kalendārs un biļetes</small></span><span class="arr">→</span></a>
+      <div class="legal">18+ · Azartspēles ir atļautas no 18 gadu vecuma. Pašatteikušos reģistrs: registrs.iaui.gov.lv</div>
+    </div>
+  </div>
+
+  <div class="side l">
+    <div class="run"><div class="run-in" data-run></div></div>
+    <div class="stick"><a class="bub" href="#klik" target="_blank">
+      <div class="ballbox"><svg width="110" height="110"><use href="#c2ball"/></svg><div class="shadow"></div></div>
+      <h3>Atbalstām<br><em>“Pazudušās pērles”</em></h3>
+      <span class="go">Uzzināt vairāk <i>→</i></span>
+      <span class="rg">18+ · Azartspēles ir atļautas no 18 gadu vecuma. registrs.iaui.gov.lv</span>
+    </a></div>
+  </div>
+  <div class="side r">
+    <div class="run"><div class="run-in" data-run></div></div>
+    <div class="stick"><a class="bub" href="#klik" target="_blank">
+      <div class="ballbox"><svg width="110" height="110" style="animation-delay:-.75s"><use href="#c2ball"/></svg><div class="shadow" style="animation-delay:-.75s"></div></div>
+      <h3>LSBL-2<br><em>janvārī 2027</em></h3>
+      <span class="go">Spēļu kalendārs <i>→</i></span>
+      <span class="rg">18+ · Azartspēles ir atļautas no 18 gadu vecuma. registrs.iaui.gov.lv</span>
+    </a></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('sk-c2');
+  root.querySelectorAll('[data-run]').forEach(function(el){ el.textContent = new Array(9).join('PAZUDUŠĀS PĒRLES ★ '); });
+  // #inx-main-roof is position:fixed, so the skin is a fixed wallpaper: size it to the viewport only
+  function fit(){ root.style.width = document.documentElement.clientWidth + 'px'; }
+  fit(); addEventListener('resize', fit);
+  // the Klondaika bar must sit above the site (.site has z-index:1, the roof z-index:0)
+  var bar = document.getElementById('skt-c2'); if (bar && bar.parentNode !== document.body) document.body.appendChild(bar);
+})();
+</script>

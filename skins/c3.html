@@ -1,0 +1,144 @@
+<!-- C3 · LAUKUMS — basketball court in brand blue, spotlights; sides = court continues + sticky vertical pill CTA -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap');
+@media (min-width:1280px){
+  html.has-wallpaper, html.has-wallpaper body{background-color:#0048CE}
+  html.has-wallpaper .site{margin-top:260px}
+}
+#sk-c3{--b:#0048CE;--bd:#002f8f;--red:#E8262D;--gold:#ffd24a;--line:rgba(160,195,255,.28);
+  position:absolute;left:50%;top:0;width:100vw;height:100vh;transform:translateX(-50%);overflow:clip;color:#fff;font-family:'Fredoka','Nunito Sans',Arial,sans-serif;line-height:1}
+#sk-c3 *{box-sizing:border-box}
+#sk-c3 h1,#sk-c3 h2,#sk-c3 h3,#sk-c3 p{font-family:inherit;letter-spacing:normal;text-transform:none}
+#sk-c3 .hit{position:absolute;inset:0;z-index:1;display:block;cursor:pointer}
+#sk-c3 .bg{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse 520px 300px at 50% 150px, rgba(255,230,150,.30), transparent 70%),
+  linear-gradient(180deg,#0752e0 0,#0048CE 320px,#003db3 100%)}
+#sk-c3 .court{position:absolute;left:50%;top:30px;width:1900px;height:1200px;margin-left:-950px;pointer-events:none}
+#sk-c3 .spot{position:absolute;top:-40px;width:420px;height:420px;pointer-events:none;background:conic-gradient(from 160deg at 50% 0, transparent 0 10deg, rgba(255,255,255,.16) 20deg, transparent 30deg);animation:c3sweep 7s ease-in-out infinite}
+#sk-c3 .spot.l{left:calc(50% - 760px);transform-origin:50% 0}
+#sk-c3 .spot.r{right:calc(50% - 760px);transform-origin:50% 0;animation-delay:-3.5s}
+@keyframes c3sweep{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+#sk-c3 .ui{position:relative;z-index:2;pointer-events:none}
+#sk-c3 a{pointer-events:auto}
+
+
+/* fixed Klondaika bar: stays on top while scrolling; transform-only animation */
+#skt-c3{position:fixed;top:0;left:0;right:0;height:44px;overflow:hidden;z-index:20;background:#EB1B1B;box-shadow:0 3px 12px rgba(0,0,0,.3);contain:strict}
+#skt-c3 a{display:block;height:100%}
+#skt-c3 i{position:absolute;top:0;bottom:0;left:0;width:calc(100% + 165px);background:url(assets/klondaika-tile.png) repeat-x 0 0/165px 44px;animation:skt-c3 4s linear infinite;will-change:transform}
+@keyframes skt-c3{to{transform:translateX(-165px)}}
+#sk-c3 .ui{padding-top:44px}
+@media (prefers-reduced-motion:reduce){#sk-c3 *,#skt-c3 *{animation:none !important}}
+#sk-c3 .top{position:relative;width:1240px;height:216px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#sk-c3 .glowball{position:absolute;left:50%;top:6px;margin-left:-110px;opacity:.22;animation:c3rot 30s linear infinite}
+@keyframes c3rot{to{transform:rotate(360deg)}}
+#sk-c3 .row{display:flex;align-items:center;gap:22px;position:relative}
+#sk-c3 h2{margin:0;font-size:60px;font-weight:700;text-shadow:0 4px 0 var(--bd),0 12px 30px rgba(0,0,40,.45)}
+#sk-c3 h2 em{font-style:normal;color:var(--gold)}
+#sk-c3 .row svg{filter:drop-shadow(0 10px 14px rgba(0,20,80,.5));animation:c3bob 3.5s ease-in-out infinite}
+#sk-c3 .row svg:last-child{animation-delay:-1.75s}
+@keyframes c3bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(12deg)}}
+#sk-c3 .sub{position:relative;font-size:24px;font-weight:700;margin:4px 0 14px}
+#sk-c3 .cta{position:relative;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#ffe27a,#f2b21b);color:#3a2300;font-weight:700;font-size:19px;padding:12px 26px 9px;border-radius:999px;text-decoration:none;box-shadow:0 10px 26px rgba(0,20,80,.45);transition:transform .2s}
+#sk-c3 .ring{position:relative}
+#sk-c3 .ring::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px var(--ring,rgba(255,210,74,.85));animation:c3ring 2.2s ease-out infinite;pointer-events:none}
+@keyframes c3ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.18,1.5);opacity:0}}
+#sk-c3:hover .cta{transform:scale(1.06)}
+#sk-c3 .legal{position:absolute;left:0;bottom:8px;font:600 11px/1.2 'Nunito Sans',Arial,sans-serif;opacity:.75;max-width:300px;text-align:left}
+
+/* sides */
+#sk-c3 .side{position:absolute;top:260px;bottom:0;width:calc((100% - 1240px) / 2);container-type:inline-size;z-index:2;pointer-events:none}
+#sk-c3 .side.l{left:0} #sk-c3 .side.r{right:0}
+#sk-c3 .stick{position:sticky;top:64px;display:flex;justify-content:center;padding:10px}
+#sk-c3 .pill{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;background:rgba(0,30,110,.55);border:2px solid rgba(255,210,74,.55);border-radius:28px;padding:18px;flex-direction:column;text-align:center;max-width:280px;width:100%;box-shadow:0 18px 40px rgba(0,10,60,.35);transition:transform .2s,border-color .2s}
+#sk-c3 .pill:hover{transform:translateY(-4px);border-color:var(--gold)}
+#sk-c3 .pill h3{margin:0;font-size:30px;font-weight:700;line-height:1.02}
+#sk-c3 .pill h3 em{font-style:normal;color:var(--gold)}
+#sk-c3 .pill .cd{display:flex;gap:5px}
+#sk-c3 .pill .cd div{background:#001d5e;border-radius:8px;padding:6px 6px 3px;min-width:50px}
+#sk-c3 .pill .cd b{display:block;font-size:26px;color:var(--gold)}
+#sk-c3 .pill .cd span{font-size:9px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+#sk-c3 .pill .btn{background:linear-gradient(180deg,#ffe27a,#f2b21b);color:#3a2300;font-weight:700;font-size:17px;padding:10px 20px 7px;border-radius:999px}
+#sk-c3 .pill .vt{display:none;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:20px;letter-spacing:.1em;white-space:nowrap}
+#sk-c3 .pill .rg{font:600 10.5px/1.3 'Nunito Sans',Arial,sans-serif;opacity:.75}
+@container (max-width:219px){
+  #sk-c3 .pill{border-radius:999px;padding:16px 8px;width:auto}
+  #sk-c3 .pill h3, #sk-c3 .pill .cd, #sk-c3 .pill .rg{display:none}
+  #sk-c3 .pill .vt{display:block}
+  #sk-c3 .pill .ball{width:54px;height:54px}
+  #sk-c3 .pill .btn{font-size:0;padding:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  #sk-c3 .pill .btn::after{content:"→";font-size:22px}
+}
+@container (max-width:69px){ #sk-c3 .pill{display:none} }
+</style>
+
+<div id="skt-c3"><a href="#klik" target="_blank" aria-label="Klondaika"><i></i></a></div>
+<div id="sk-c3">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="c3g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".25" stop-color="#ffd84d"/><stop offset=".65" stop-color="#e3a10e"/><stop offset="1" stop-color="#8a5200"/></radialGradient>
+      <symbol id="c3ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#c3g)"/><g fill="none" stroke="#7a4a00" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M2 50h96M50 2v96M17 15c14 12 14 58 0 70M83 15c-14 12-14 58 0 70"/></g><ellipse cx="34" cy="26" rx="14" ry="7" fill="#fff" opacity=".35" transform="rotate(-30 34 26)"/></symbol>
+    </defs>
+  </svg>
+  <div class="bg"></div>
+  <!-- court lines: centre circle under the headline, keys and 3-pt arcs run down the sides -->
+  <svg class="court" viewBox="0 0 1900 1200" fill="none" stroke="rgba(160,195,255,.28)" stroke-width="4">
+    <circle cx="950" cy="130" r="150"/><circle cx="950" cy="130" r="48"/>
+    <path d="M0 130H1900"/>
+    <path d="M10 230v960M1890 230v960"/>
+    <path d="M10 330h230v420H10M1890 330h-230v420h230"/>
+    <circle cx="240" cy="540" r="110"/><circle cx="1660" cy="540" r="110"/>
+    <path d="M10 160c420 0 420 760 0 760M1890 160c-420 0-420 760 0 760"/>
+  </svg>
+  <div class="spot l"></div><div class="spot r"></div>
+  <a class="hit" data-sk-hit href="#klik" target="_blank" aria-label="Klondaika atbalsta Pazudušās pērles"></a>
+
+  <div class="ui">
+    <div class="top">
+      <svg class="glowball" width="220" height="220"><use href="#c3ball"/></svg>
+      <div class="row">
+        <svg width="70" height="70"><use href="#c3ball"/></svg>
+        <h2>Atbalstām <em>“Pazudušās pērles”</em></h2>
+        <svg width="70" height="70"><use href="#c3ball"/></svg>
+      </div>
+      <div class="sub">LSBL-2 spēlēs 2027. gada janvārī</div>
+      <a class="cta ring" href="#klik" target="_blank">Uzzināt vairāk <span>→</span></a>
+      <div class="legal">18+ · Azartspēles ir atļautas no 18 gadu vecuma. Pašatteikušos reģistrs: registrs.iaui.gov.lv</div>
+    </div>
+  </div>
+
+  <div class="side l"><div class="stick"><a class="pill" href="#klik" target="_blank">
+    <svg class="ball" width="96" height="96"><use href="#c3ball"/></svg>
+    <h3>Līdz sezonai<br><em>atlicis</em></h3>
+    <div class="cd" data-cd></div>
+    <span class="vt">LSBL-2 · 2027</span>
+    <span class="btn">Uzzināt vairāk →</span>
+    <span class="rg">18+ · Azartspēles ir atļautas no 18 gadu vecuma. registrs.iaui.gov.lv</span>
+  </a></div></div>
+  <div class="side r"><div class="stick"><a class="pill" href="#klik" target="_blank">
+    <svg class="ball" width="96" height="96"><use href="#c3ball"/></svg>
+    <h3>Nāc<br><em>uz spēli!</em></h3>
+    <span class="vt">Pazudušās pērles</span>
+    <span class="btn">Spēļu kalendārs →</span>
+    <span class="rg">18+ · Azartspēles ir atļautas no 18 gadu vecuma. registrs.iaui.gov.lv</span>
+  </a></div></div>
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('sk-c3');
+  var target = new Date('2027-01-10T19:00:00+02:00'); // TODO: real first game date
+  function cd(){
+    var s = Math.max(0, (target - new Date()) / 1000 | 0), d = s / 86400 | 0, h = (s % 86400) / 3600 | 0, m = (s % 3600) / 60 | 0;
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    var html = '<div><b>' + p(d) + '</b><span>dienas</span></div><div><b>' + p(h) + '</b><span>st.</span></div><div><b>' + p(m) + '</b><span>min</span></div>';
+    root.querySelectorAll('[data-cd]').forEach(function(el){ el.innerHTML = html; });
+  }
+  cd(); setInterval(cd, 30000);
+  // #inx-main-roof is position:fixed, so the skin is a fixed wallpaper: size it to the viewport only
+  function fit(){ root.style.width = document.documentElement.clientWidth + 'px'; }
+  fit(); addEventListener('resize', fit);
+  // the Klondaika bar must sit above the site (.site has z-index:1, the roof z-index:0)
+  var bar = document.getElementById('skt-c3'); if (bar && bar.parentNode !== document.body) document.body.appendChild(bar);
+})();
+</script>
