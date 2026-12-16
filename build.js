@@ -16,6 +16,16 @@ html = html.replace(/<div id="page_top" style="display: none"><\/div>/, '<div id
 html = html.replace(/<div id="adblock-modal"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/i, '');
 
 html = html.replace('href="/build/styles/fonts-', 'href="build/styles/fonts-');
+
+// pre-games.inbox.lv is gone: serve the site's styles, logo and game pictures from this repo
+// (saved copies), and point page links to the live games.inbox.lv
+html = html.replace(/<link rel="modulepreload"[^>]*>/gi, '');
+html = html.replace(/(src|href|srcset)="https:\/\/pre-games\.inbox\.lv\/([^"]*)"/g, function (m, attr, p) {
+  if (fs.existsSync(path.join(dir, p)) && /^(build|uploads)\//.test(p)) return attr + '="' + p + '"';
+  if (/^uploads\//.test(p)) return attr + '="assets/thumb-placeholder.svg"';
+  if (attr === 'href' && !/^build\//.test(p)) return attr + '="https://games.inbox.lv/' + p + '"';
+  return ''; // other build assets (scripts, icons) are not needed for the demo
+});
 html = html.replace(/<head>/i, '<head>\n<meta name="robots" content="noindex,nofollow">');
 
 const inject = fs.readFileSync(path.join(dir, 'demo-loader.html'), 'utf8');

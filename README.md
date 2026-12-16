@@ -15,3 +15,7 @@
 - **Nunito Sans**, **Baloo 2**: шрифты самого сайта games.inbox.lv, тоже OFL.
 
 Для adbox: загрузить `assets/fonts/fredoka-*.woff2` и `assets/klondaika-tile.png` в adbox и поменять пути в `@font-face` и в стиле полосы.
+
+## Копия сайта
+
+pre-games.inbox.lv закрыт, поэтому стили, логотип и картинки игр сохранены в репозитории (`build/styles`, `build/games/img/logo`, `uploads/`), а ссылки ведут на games.inbox.lv. 8 картинок не сохранились и заменены заглушкой `assets/thumb-placeholder.svg`.

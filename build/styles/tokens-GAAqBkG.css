@@ -1,0 +1,100 @@
+/* Playground: the design tokens. Light by default; dark from the system setting, unless the footer switch set
+   data-theme on <html> (cookie "theme"). Components use only these tokens. */
+
+:root {
+    --bg: #eaf2ff;
+    --head: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f3f7ff;
+    --ink: #1b2440;
+    --sub: #5c6788;
+    --line: #dbe5f7;
+    --accent: #ff6a3d;
+    --accent-strong: #ec5527;
+    --accent-ink: #ffffff;
+    --accent-soft: #ffe9e1;
+    --link: #1f5fe6;
+    --badge: #d81f4f;
+    --new: #0d8457;
+    --online: #6b4dff;
+    /* the text on a --new badge */
+    --on-new: #ffffff;
+    --star: #e7a100;
+    --danger: #d92d4a;
+    --danger-soft: #fdebee;
+    --stage: #0b0f1d;
+    --ad: #f6f9ff;
+    --ad-line: #b9c8e6;
+    --shadow: 0 10px 22px -14px rgba(27, 36, 64, .45);
+    --shadow-pop: 0 16px 32px -16px rgba(27, 36, 64, .5);
+    /* the logo's colour (site.css draws the logo SVG as a mask) */
+    --logo: #8c8279;
+
+    --r: 18px;
+    --r-s: 12px;
+    --f-display: "Baloo 2", "Nunito Sans", system-ui, sans-serif;
+    --f-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --wrap: 1240px;
+    color-scheme: light;
+}
+
+/* Arcade night's colours */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #10162b;
+        --head: #0a0f20;
+        --surface: #19223f;
+        --surface-2: #232d50;
+        --ink: #f3f5ff;
+        --sub: #a1abcd;
+        --line: rgba(255, 255, 255, .09);
+        --accent: #ffc83d;
+        --accent-strong: #ffd667;
+        --accent-ink: #2b1e00;
+        --accent-soft: rgba(255, 200, 61, .14);
+        --link: #8ec0ff;
+        --badge: #c93a2e;
+        --new: #2fbf71;
+        --on-new: #06281a;
+        --online: #6a48f5;
+        --star: #ffc83d;
+        --danger: #ff7b7b;
+        --danger-soft: rgba(255, 123, 123, .12);
+        --stage: #070b18;
+        --ad: rgba(255, 255, 255, .05);
+        --ad-line: rgba(255, 255, 255, .18);
+        --shadow: 0 12px 24px -14px rgba(0, 0, 0, .8);
+        --shadow-pop: 0 18px 34px -16px rgba(0, 0, 0, .85);
+        --logo: var(--ink);
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #10162b;
+    --head: #0a0f20;
+    --surface: #19223f;
+    --surface-2: #232d50;
+    --ink: #f3f5ff;
+    --sub: #a1abcd;
+    --line: rgba(255, 255, 255, .09);
+    --accent: #ffc83d;
+    --accent-strong: #ffd667;
+    --accent-ink: #2b1e00;
+    --accent-soft: rgba(255, 200, 61, .14);
+    --link: #8ec0ff;
+    --badge: #c93a2e;
+    --new: #2fbf71;
+    --on-new: #06281a;
+    --online: #6a48f5;
+    --star: #ffc83d;
+    --danger: #ff7b7b;
+    --danger-soft: rgba(255, 123, 123, .12);
+    --stage: #070b18;
+    --ad: rgba(255, 255, 255, .05);
+    --ad-line: rgba(255, 255, 255, .18);
+    --shadow: 0 12px 24px -14px rgba(0, 0, 0, .8);
+    --shadow-pop: 0 18px 34px -16px rgba(0, 0, 0, .85);
+    --logo: var(--ink);
+    color-scheme: dark;
+}

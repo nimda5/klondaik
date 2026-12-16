@@ -1,0 +1,173 @@
+/* The pages that keep a plain form layout (the login, the developer page, the partner app editor) and the dialogs of
+   the online games. Their classes start with "g-". Colours and radii come from tokens.css. */
+
+/* ── the page box ── */
+.g-layout { display: grid; gap: 16px; align-items: start; justify-content: center; margin-top: 24px; padding: 18px 0 24px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 14px; }
+.g-layout--1 { grid-template-columns: 940px; grid-template-areas: "main"; padding-inline: 20px; }
+.g-layout--2 { grid-template-columns: 224px 740px; grid-template-areas: "left main"; }
+.g-layout > .g-main { grid-area: main; min-width: 0; }
+.g-layout > .g-left { grid-area: left; padding-left: 16px; min-width: 0; }
+.g-layout--2 > .g-main { padding-right: 20px; }
+@media (max-width: 980px) {
+  .g-layout, .g-layout--1, .g-layout--2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "left" "main"; padding-inline: 12px; }
+  .g-layout > .g-left { padding-inline: 0; }
+  .g-layout--2 > .g-main { padding-right: 0; }
+}
+
+/* ── login: one button per provider ── */
+.g-login { max-width: 360px; margin: 24px auto 40px; }
+.g-login h1 { margin: 0 0 6px; font: 800 28px/1.15 var(--f-display); }
+.g-login p { margin: 0 0 18px; color: var(--sub); }
+.g-login__providers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.g-login__provider .g-btn { width: 46px; height: 46px; padding: 0; }
+.g-login__provider--inbox { flex-basis: 100%; order: -1; }
+.g-login__provider--inbox .g-btn { width: 100%; height: auto; padding: 10px 13px; }
+/* the providers' logos: the sprite of the PP.lv login (oauth), 24px icons 32px apart */
+.g-login__icon { flex: none; width: 24px; height: 24px; background: url("../games/img/social-login-logos-evx9wgF.svg") no-repeat 0 0 / 24px; }
+.g-login__icon--google { background-position: 0 -32px; }
+.g-login__icon--inbox { background-position: 0 -64px; }
+.g-login__icon--draugiem { background-position: 0 -96px; }
+.g-login__error { margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-s); background: var(--danger-soft); color: var(--danger); }
+
+/* ── headings, text ── */
+.g-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 10px; font: 800 13px/1.2 var(--f-body); color: var(--ink); }
+.g-muted { color: var(--sub); }
+.g-link { color: var(--link); font-weight: 600; cursor: pointer; }
+button.g-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; }
+.g-live { display: inline-flex; align-items: center; gap: 6px; }
+.g-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2fbf6b; box-shadow: 0 0 0 3px rgba(47, 191, 107, .2); }
+
+/* ── buttons, inputs, panels, notes ── */
+.g-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 13px; border: 0; border-radius: var(--r-s); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font: 700 14px/1.2 var(--f-body); color: var(--ink); cursor: pointer; }
+.g-btn:hover { background: var(--surface-2); }
+.g-btn--primary { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.g-btn--primary:hover { background: var(--accent-strong); }
+.g-btn--dark { background: var(--ink); color: var(--surface); box-shadow: none; }
+.g-btn--block { display: flex; width: 100%; }
+.g-btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+.g-btn .i { width: 16px; height: 16px; }
+.g-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.g-input { width: 100%; margin: 0; padding: 9px 11px; border: 0; border-radius: var(--r-s); box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); font: inherit; color: var(--ink); }
+.g-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.g-panel { padding: 14px; border-radius: var(--r-s); box-shadow: inset 0 0 0 1px var(--line); }
+.g-panel + .g-panel { margin-top: 12px; }
+.g-state { display: grid; justify-items: center; gap: 8px; padding: 36px 16px; border-radius: var(--r-s); background: var(--surface-2); color: var(--sub); text-align: center; }
+.g-state .i { width: 28px; height: 28px; }
+.g-note { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; padding: 12px 14px; border-radius: var(--r-s); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.g-note--warning { background: var(--accent-soft); box-shadow: none; }
+.g-note--error { background: var(--danger-soft); box-shadow: inset 0 0 0 1px var(--danger); color: var(--danger); }
+.g-note .i { flex: none; }
+
+/* ── dialogs (dialog_controller.js) ── */
+dialog.g-dialog { box-sizing: border-box; width: min(500px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 34px 20px 20px; border: 0; border-radius: var(--r); background: var(--surface); color: var(--ink); font: 400 14px/1.45 var(--f-body); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .5); overflow: auto; }
+dialog.g-dialog::backdrop { background: rgba(10, 14, 30, .45); }
+.g-dialog h4 { margin: 0 0 10px; font: 800 20px/1.2 var(--f-display); }
+.g-dialog p { margin: 0 0 12px; }
+.g-dialog .g-note { margin: 0 0 12px; }
+.g-dialog__close { position: absolute; top: 8px; right: 8px; display: grid; place-content: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--r-s); background: none; color: var(--sub); cursor: pointer; }
+.g-dialog__close:hover { background: var(--surface-2); color: var(--ink); }
+.g-dialog__close .i { width: 16px; height: 16px; }
+
+/* ── tabs (tabs_controller.js) and segmented links ── */
+.g-tabs [role="tablist"] { display: inline-flex; flex-wrap: wrap; max-width: 100%; margin: 0 0 8px; padding: 3px; list-style: none; border-radius: var(--r-s); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.g-tabs [role="tablist"]:empty, .g-tabs ul[hidden] { display: none; }
+/* a hidden panel stays hidden whatever its own display (.g-stack is a grid) */
+.g-tabs [role="tabpanel"][hidden] { display: none; }
+.g-tabs [role="tablist"] li { margin: 0; padding: 0; }
+.g-tabs [role="tablist"] li a { display: block; padding: 5px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: var(--sub); }
+.g-tabs [role="tablist"] li[aria-selected="true"] a { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.g-seg { display: inline-flex; padding: 3px; border-radius: var(--r-s); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.g-seg a { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--sub); }
+.g-seg a.is-active { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+
+/* ── partner app editor (/api/myapps/) ── */
+.g-appedit .g-main { padding-bottom: 8px; }
+.g-applist { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.g-applist a { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 9px; align-items: center; padding: 6px; border-radius: var(--r-s); }
+.g-applist a:hover { background: var(--surface-2); }
+.g-applist .is-active a { background: var(--accent-soft); }
+.g-applist img { display: block; width: 64px; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 8px; background: var(--surface-2); }
+.g-applist b { display: block; font-size: 13px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-status { display: inline-block; margin-top: 3px; padding: 3px 6px; border-radius: 4px; font: 800 9.5px/1.2 var(--f-body); letter-spacing: .05em; text-transform: uppercase; background: var(--surface-2); color: var(--sub); }
+.g-status--0, .g-status--1 { color: var(--link); }
+.g-status--2, .g-status--64 { background: var(--danger-soft); color: var(--danger); }
+.g-status--4, .g-status--8 { background: var(--accent-soft); color: var(--ink); }
+.g-status--16 { color: var(--new); }
+.g-apphead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+.g-apphead .g-status { margin: 0; }
+.g-appstate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.g-appstate .i { width: 14px; height: 14px; }
+.g-x { margin-left: auto; display: grid; place-content: center; width: 24px; height: 24px; border-radius: 8px; color: var(--sub); }
+.g-x:hover { background: var(--surface-2); color: var(--ink); }
+.g-appform { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px 16px; align-items: start; padding: 18px; }
+.g-appform > label, .g-appform > .g-label { padding-top: 8px; color: var(--sub); font-weight: 700; font-size: 13px; text-align: right; }
+.g-appform > .g-sep { grid-column: 1 / -1; margin: 8px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 800 12px/1.2 var(--f-body); text-transform: uppercase; letter-spacing: .06em; }
+.g-appform > .g-sep:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.g-appform > .g-full { grid-column: 1 / -1; }
+.g-appform .g-value { padding-top: 8px; }
+.g-appform textarea.g-input { min-height: 70px; resize: vertical; }
+.g-appform textarea.height100 { min-height: 120px; }
+.g-appform .g-input[disabled] { background: var(--surface-2); color: var(--sub); }
+.g-appform .errorInput { box-shadow: inset 0 0 0 1px var(--danger); background: var(--danger-soft); }
+.g-field-error { margin: 6px 0 0; font-size: 12.5px; color: var(--danger); }
+.g-field-error[hidden] { display: none; }
+.g-req { margin-left: 3px; color: var(--danger); text-decoration: none; cursor: help; }
+.g-tabs [role="tablist"] li.has-error a { color: var(--danger); }
+.g-hint { margin: 5px 0 0; font-size: 12px; color: var(--sub); }
+.g-full.g-hint { margin: -6px 0 0; }
+.g-choices { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 7px; }
+.g-choices label { display: inline-flex; align-items: center; gap: 6px; }
+.g-choices input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+.g-langfields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.g-langfields label, .g-stack label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; color: var(--sub); }
+.g-stack { display: grid; gap: 6px; }
+.g-unit { display: inline-flex; align-items: center; gap: 6px; color: var(--sub); }
+.g-unit .g-input { width: 90px; }
+.g-preview img { display: block; margin-top: 8px; max-width: 100%; border-radius: 8px; outline: 1px solid var(--line); }
+.g-preview .g-link { display: inline-block; margin-top: 8px; }
+.g-formbar { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; margin: 8px -18px -18px; padding: 12px 18px; background: var(--surface); border-top: 1px solid var(--line); }
+#validateAppUrl { display: block; }
+.g-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.app_gallery_img { position: relative; }
+.app_gallery_img img { display: block; width: 100%; border-radius: 8px; outline: 1px solid var(--line); }
+.gallery_remove { position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; cursor: pointer; background: rgba(23, 32, 28, .75) no-repeat center / 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* image uploads (image_upload_controller.js) */
+.g-upload-error { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--danger-soft); color: var(--danger); font-size: 12.5px; }
+.g-upload-error[hidden] { display: none; }
+.g-contents { display: contents; }
+/* the app's statistics (partner_app/statistics.html.twig): tiles, then a bar chart per measure, each on its own axis */
+.g-stats__period { margin: 0 0 14px; }
+.g-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.g-tiles > div { padding: 12px 14px; border-radius: var(--r-s); box-shadow: inset 0 0 0 1px var(--line); }
+.g-tiles dt { font-size: 12.5px; color: var(--sub); }
+.g-tiles dd { margin: 4px 0 0; font: 800 24px/1.1 var(--f-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.g-chart { margin: 0 0 18px; }
+.g-chart__bars { position: relative; display: flex; align-items: stretch; gap: 2px; height: 140px; padding-top: 18px; border-top: 1px dashed var(--line); border-bottom: 1px solid var(--line); }
+.g-chart__max { position: absolute; top: 2px; left: 0; font-size: 11.5px; }
+/* the whole column is the hover target; the bar is its ::before, from the baseline */
+.g-chart__bar { position: relative; flex: 1; display: flex; align-items: flex-end; outline-offset: 1px; }
+.g-chart__bar::before { content: ""; width: 100%; height: var(--v); min-height: 1px; border-radius: 4px 4px 0 0; background: var(--link); }
+.g-chart__bar:hover::before, .g-chart__bar:focus-visible::before { background: var(--ink); }
+.g-chart__bar:hover::after, .g-chart__bar:focus-visible::after {
+    content: attr(data-tip); position: absolute; bottom: calc(100% + 4px); left: 50%; z-index: 1; transform: translateX(-50%);
+    padding: 4px 8px; border-radius: 6px; background: var(--ink); color: var(--surface); font-size: 12px; white-space: nowrap; pointer-events: none;
+}
+.g-chart__bar:first-child:hover::after, .g-chart__bar:first-child:focus-visible::after { left: 0; transform: none; }
+.g-chart__bar:last-child:hover::after, .g-chart__bar:last-child:focus-visible::after { left: auto; right: 0; transform: none; }
+.g-chart__axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11.5px; }
+.g-stats__table summary { cursor: pointer; font-weight: 700; color: var(--link); }
+.g-stats__table .g-table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.g-stats__table th, .g-stats__table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.g-stats__table :is(th, td):first-child { text-align: left; }
+.g-stats__note { margin: 12px 0 0; font-size: 12.5px; }
+/* the contract on the agreement page: the admins' plain text, with its line breaks */
+.g-contract { white-space: pre-line; }
+
+/* after the rules above, which it overrides */
+/* phones: the editor's labels above their fields, its sections and state on lines of their own */
+@media (max-width: 600px) {
+  .g-appform { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 14px; }
+  .g-appform > label, .g-appform > .g-label { padding-top: 10px; text-align: left; }
+  .g-apphead { flex-wrap: wrap; }
+  .g-appstate > span { white-space: nowrap; }
+}
