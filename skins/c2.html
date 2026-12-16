@@ -1,6 +1,7 @@
 <!-- C2 · KUSTĪBA — motion: moving stripes, flying ball, big CTA block; sides = vertical running banner -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap');
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/fredoka-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/fredoka-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @media (min-width:1280px){
   html.has-wallpaper, html.has-wallpaper body{background-color:#0048CE}
   html.has-wallpaper .site{margin-top:260px}
@@ -41,9 +42,15 @@
 #sk-c2 .cta{position:relative;overflow:hidden;flex:none;display:flex;align-items:center;gap:16px;background:#fff;color:var(--b);text-decoration:none;border-radius:22px;padding:18px 18px 18px 26px;box-shadow:0 14px 34px rgba(0,20,80,.45);transition:transform .2s}
 #sk-c2 .cta::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);animation:c2shine 3s ease-in-out infinite}
 @keyframes c2shine{0%,55%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(480px) skewX(-20deg)}}
-#sk-c2 .cta b{display:block;font-size:26px;font-weight:700}
-#sk-c2 .cta small{display:block;font-size:14px;font-weight:700;color:#4a5a86;margin-top:2px}
-#sk-c2 .cta .arr{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;transition:transform .2s}
+#sk-c2 .cta{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px 14px !important}
+#sk-c2 .cta small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4a5a86;text-align:center}
+#sk-c2 .cd{display:flex;gap:6px}
+#sk-c2 .cd div{background:var(--b);border-radius:9px;min-width:56px;padding:6px 4px 4px;text-align:center}
+#sk-c2 .cd b{display:block;font-size:28px;color:var(--gold);font-weight:700}
+#sk-c2 .cd span{font-size:10px;color:#fff;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+#sk-c2 .go2{display:flex;align-items:center;justify-content:space-between;background:var(--red);color:#fff;font-weight:700;font-size:19px;border-radius:999px;padding:4px 4px 4px 18px}
+#sk-c2 .cta .arr{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .2s}
+#sk-c2 .cta .done{color:var(--b)}
 #sk-c2:hover .cta{transform:scale(1.04)} #sk-c2:hover .cta .arr{transform:translateX(4px)}
 #sk-c2 .legal{position:absolute;right:0;bottom:8px;font:600 11px/1.2 'Nunito Sans',Arial,sans-serif;opacity:.75}
 
@@ -67,13 +74,18 @@
 #sk-c2 .bub .go i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
 #sk-c2 .bub:hover .go{background:var(--gold)}
 #sk-c2 .bub .rg{font:600 10.5px/1.3 'Nunito Sans',Arial,sans-serif;opacity:.75;max-width:240px}
+#sk-c2 .cdm{display:flex;gap:4px}
+#sk-c2 .cdm div{background:#001d5e;border-radius:7px;min-width:46px;padding:5px 3px 3px}
+#sk-c2 .cdm b{display:block;font-size:22px;color:var(--gold)}
+#sk-c2 .cdm span{font-size:9px;opacity:.8;text-transform:uppercase}
 @container (max-width:229px){
-  #sk-c2 .bub h3, #sk-c2 .bub .rg{display:none}
+  #sk-c2 .bub h3, #sk-c2 .bub .rg, #sk-c2 .bub .cdm{display:none}
   #sk-c2 .bub .ballbox{transform:scale(.6);margin:-34px 0}
   #sk-c2 .bub .go{font-size:0;padding:6px;gap:0}
 }
 @container (max-width:99px){ #sk-c2 .bub .ballbox{display:none} }
 @container (max-width:54px){ #sk-c2 .bub{display:none} #sk-c2 .run{opacity:.08} }
+#sk-c2 .done{font-weight:700;font-size:20px;color:var(--gold);padding:6px 4px}
 </style>
 
 <div id="skt-c2"><a href="#klik" target="_blank" aria-label="Klondaika"><i></i></a></div>
@@ -96,7 +108,7 @@
         <h2>“Pazudušās pērles”</h2>
         <span class="l3">LSBL-2 spēlēs · 2027. gada janvārī</span>
       </div>
-      <a class="cta" href="#klik" target="_blank"><span><b>Uzzināt vairāk</b><small>Spēļu kalendārs un biļetes</small></span><span class="arr">→</span></a>
+      <a class="cta" href="#klik" target="_blank"><small>Līdz sezonai atlicis</small><span class="cd" data-cd></span><span class="go2">Uzzināt vairāk <span class="arr">→</span></span></a>
       <div class="legal">18+ · Azartspēles ir atļautas no 18 gadu vecuma. Pašatteikušos reģistrs: registrs.iaui.gov.lv</div>
     </div>
   </div>
@@ -114,8 +126,9 @@
     <div class="run"><div class="run-in" data-run></div></div>
     <div class="stick"><a class="bub" href="#klik" target="_blank">
       <div class="ballbox"><svg width="110" height="110" style="animation-delay:-.75s"><use href="#c2ball"/></svg><div class="shadow" style="animation-delay:-.75s"></div></div>
-      <h3>LSBL-2<br><em>janvārī 2027</em></h3>
-      <span class="go">Spēļu kalendārs <i>→</i></span>
+      <h3>Līdz sezonai<br><em>atlicis</em></h3>
+      <span class="cdm" data-cd></span>
+      <span class="go">Uzzināt vairāk <i>→</i></span>
       <span class="rg">18+ · Azartspēles ir atļautas no 18 gadu vecuma. registrs.iaui.gov.lv</span>
     </a></div>
   </div>
@@ -124,6 +137,16 @@
 <script>
 (function(){
   var root = document.getElementById('sk-c2');
+  // countdown — TODO: put the real date/time of the first game
+  var target = new Date('2027-01-10T19:00:00+02:00'), units = ['dienas', 'st.', 'min', 'sek'], timer;
+  function cd(){
+    var s = Math.floor((target - new Date()) / 1000), els = root.querySelectorAll('[data-cd]'), i;
+    if (s <= 0) { for (i = 0; i < els.length; i++) els[i].innerHTML = '<div class="done">Sezona ir sākusies!</div>'; clearInterval(timer); return; }
+    var v = [s / 86400 | 0, (s % 86400) / 3600 | 0, (s % 3600) / 60 | 0, s % 60], html = '';
+    for (i = 0; i < 4; i++) html += '<div><b>' + (v[i] < 10 ? '0' : '') + v[i] + '</b><span>' + units[i] + '</span></div>';
+    for (i = 0; i < els.length; i++) els[i].innerHTML = html;
+  }
+  cd(); timer = setInterval(cd, 1000);
   root.querySelectorAll('[data-run]').forEach(function(el){ el.textContent = new Array(9).join('PAZUDUŠĀS PĒRLES ★ '); });
   // #inx-main-roof is position:fixed, so the skin is a fixed wallpaper: size it to the viewport only
   function fit(){ root.style.width = document.documentElement.clientWidth + 'px'; }

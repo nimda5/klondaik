@@ -7,3 +7,11 @@
 - `index.html` собирается командой `node build.js` из снимка страницы (`snap/raw.html`, в репозиторий не входит)
 
 Перед запуском в adbox: загрузить `klondaika-tile.png` в adbox и заменить ссылку, заменить `#klik` на ссылку клика adbox, поставить настоящую дату в таймере.
+
+## Шрифты и лицензии
+
+Все шрифты под SIL Open Font License 1.1 (бесплатно, в том числе для коммерческого использования и рекламы).
+- **Fredoka** (заголовки баннера): лежит в `assets/fonts/`, лицензия `assets/fonts/Fredoka-OFL.txt`. Подключается своими файлами, не с Google Fonts, поэтому IP пользователей не уходит в Google (GDPR).
+- **Nunito Sans**, **Baloo 2**: шрифты самого сайта games.inbox.lv, тоже OFL.
+
+Для adbox: загрузить `assets/fonts/fredoka-*.woff2` и `assets/klondaika-tile.png` в adbox и поменять пути в `@font-face` и в стиле полосы.
