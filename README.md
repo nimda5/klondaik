@@ -11,10 +11,10 @@
 ## Шрифты и лицензии
 
 Все шрифты под SIL Open Font License 1.1 (бесплатно, в том числе для коммерческого использования и рекламы).
-- **Fredoka** (заголовки баннера): лежит в `assets/fonts/`, лицензия `assets/fonts/Fredoka-OFL.txt`. Подключается своими файлами, не с Google Fonts, поэтому IP пользователей не уходит в Google (GDPR).
+- **Nunito** (заголовки баннера, под именем `SkinNunito`): лежит в `assets/fonts/`, лицензия `assets/fonts/Nunito-OFL.txt`. Fredoka и Baloo 2 не подходят: в них нет нормальных латышских ā ē ī ū ģ ķ ļ ņ. Подключается своими файлами, не с Google Fonts, поэтому IP пользователей не уходит в Google (GDPR).
 - **Nunito Sans**, **Baloo 2**: шрифты самого сайта games.inbox.lv, тоже OFL.
 
-Для adbox: загрузить `assets/fonts/fredoka-*.woff2` и `assets/klondaika-tile.png` в adbox и поменять пути в `@font-face` и в стиле полосы.
+Для adbox: загрузить `assets/fonts/nunito-*.woff2` и `assets/klondaika-tile.png` в adbox и поменять пути в `@font-face` и в стиле полосы.
 
 ## Копия сайта
 
