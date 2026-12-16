@@ -1,6 +1,13 @@
 <!-- C3 · LAUKUMS — basketball court in brand blue, spotlights; sides = court continues + sticky vertical pill CTA -->
 <style>
-@media (max-width:767.98px){#sk-c3,#skt-c3{display:none !important}}
+/* phones (<768px): only the running KLONDAIKA strip, 36px, above the site */
+@media (max-width:767.98px){
+  #sk-c3{display:none !important}
+  #skt-c3{height:36px !important}
+  #skt-c3 i{width:calc(100% + 135px) !important;background-size:135px 36px !important;animation-name:skt-c3-m !important}
+  html.has-wallpaper .site{margin-top:36px}
+}
+@keyframes skt-c3-m{to{transform:translateX(-135px)}}
 /* 768–1279px: the site has no wallpaper zone here, so the skin makes its own top band: ticker + scaled top, no sides */
 @media (min-width:768px) and (max-width:1279.98px){
   html.has-wallpaper, html.has-wallpaper body{background-color:#0048CE}

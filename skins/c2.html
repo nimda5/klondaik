@@ -1,6 +1,13 @@
 <!-- C2 · KUSTĪBA — motion: moving stripes, flying ball, big CTA block; sides = vertical running banner -->
 <style>
-@media (max-width:767.98px){#sk-c2,#skt-c2{display:none !important}}
+/* phones (<768px): only the running KLONDAIKA strip, 36px, above the site */
+@media (max-width:767.98px){
+  #sk-c2{display:none !important}
+  #skt-c2{height:36px !important}
+  #skt-c2 i{width:calc(100% + 135px) !important;background-size:135px 36px !important;animation-name:skt-c2-m !important}
+  html.has-wallpaper .site{margin-top:36px}
+}
+@keyframes skt-c2-m{to{transform:translateX(-135px)}}
 /* 768–1279px: the site has no wallpaper zone here, so the skin makes its own top band: ticker + scaled top, no sides */
 @media (min-width:768px) and (max-width:1279.98px){
   html.has-wallpaper, html.has-wallpaper body{background-color:#0048CE}
