@@ -993,9 +993,8 @@
 </style>
 <div id="demo-bar" role="toolbar">
   <span class="lbl">Variants:</span>
-  <button data-skin="c1">1 · Tablo</button>
-  <button data-skin="c2">2 · Kustība</button>
-  <button data-skin="c3">3 · Laukums</button>
+  <button data-skin="c3">3 · Ar taimeri</button>
+  <button data-skin="c4">4 · Bez taimera</button>
 </div>
 <div id="demo-toast">Klikšķis atvērs reklāmdevēja lapu (demonstrācijā izslēgts)</div>
 <script>
@@ -1022,7 +1021,7 @@
     e.preventDefault(); var t = document.getElementById('demo-toast'); t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.opacity = 0; }, 1400);
   }, true);
   var v = new URLSearchParams(location.search).get('v');
-  if (!/^c[123]$/.test(v)) v = 'c1';
+  if (!/^c[34]$/.test(v)) v = 'c3';
   load(v);
 })();
 </script>
